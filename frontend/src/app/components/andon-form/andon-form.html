@@ -1,0 +1,117 @@
+<div class="container mt-5">
+
+  <div class="card shadow-lg p-4 mb-5 rounded">
+    <h2 class="mb-4 text-center">Create Andon Event</h2>
+
+    <form (ngSubmit)="save()">
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Production Line</label>
+          <select class="form-select"
+                  [(ngModel)]="newEvent().productionLine"
+                  (ngModelChange)="update('productionLine', $event)"
+                  name="productionLine"
+                  required>
+            <option value="" disabled>Select production line...</option>
+            <option *ngFor="let line of productionLines" [value]="line">
+              {{ line }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Title</label>
+          <input type="text"
+                 class="form-control"
+                 [(ngModel)]="newEvent().title"
+                 (ngModelChange)="update('title', $event)"
+                 name="title"
+                 required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Description</label>
+        <textarea class="form-control"
+                  rows="3"
+                  [(ngModel)]="newEvent().description"
+                  (ngModelChange)="update('description', $event)"
+                  name="description"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-semibold">Type</label>
+          <select class="form-select"
+                  [(ngModel)]="newEvent().type"
+                  (ngModelChange)="update('type', $event)"
+                  name="type">
+            <option value="Quality">Quality</option>
+            <option value="Machine">Machine</option>
+            <option value="Material">Material</option>
+          </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-semibold">Priority</label>
+          <select class="form-select"
+                  [(ngModel)]="newEvent().priority"
+                  (ngModelChange)="update('priority', $event)"
+                  name="priority">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-semibold">Status</label>
+          <select class="form-select"
+                  [(ngModel)]="newEvent().status"
+                  (ngModelChange)="update('status', $event)"
+                  name="status">
+            <option value="new">New</option>
+            <option value="investigating">Investigation</option>
+            <option value="resolved">Resolved</option> 
+          </select>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-primary px-4 py-2 fs-5">Save</button>
+      </div>
+
+      <div class="mt-5 border-top pt-3" *ngIf="newEvent().history && newEvent().history!.length > 0">
+        <h4 class="mb-3 text-secondary">Change Log</h4>
+        
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item" *ngFor="let item of newEvent().history">
+            
+            <small class="text-muted fw-bold me-2">
+              {{ item.date | date:'yyyy.MM.dd HH:mm' }}
+            </small>
+
+            <span *ngIf="item.previous">
+              <span class="badge bg-secondary">{{ item.previous }}</span>
+              <span class="mx-2">&rarr;</span>
+            </span>
+
+            <span class="badge" 
+                  [ngClass]="{
+                    'bg-danger': item.new === 'new', 
+                    'bg-warning text-dark': item.new === 'investigating', 
+                    'bg-success': item.new === 'resolved'
+                  }">
+              {{ item.new }}
+            </span>
+
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-4 text-center text-muted fst-italic" *ngIf="(!newEvent().history || newEvent().history!.length === 0) && newEvent().id">
+        <small>Ehhez az eseményhez még nincs rögzített előzmény.</small>
+      </div>
+
+    </form> </div> </div> ```

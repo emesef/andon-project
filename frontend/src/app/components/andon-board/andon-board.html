@@ -1,0 +1,135 @@
+<div class="container mt-4">
+
+  <div class="row text-center mb-4">
+    <div class="col">
+      New Signals ({{ newEvents() | titleFilter: query() }})
+    </div>
+    <div class="col">
+      Investigation ({{ investigationEvents() | titleFilter: query() }})
+    </div>
+    <div class="col">
+      Resolved ({{ resolvedEvents() | titleFilter: query() }})
+    </div>
+  </div>
+
+  <div class="row">
+
+    <div class="col">
+      <div
+        cdkDropList
+        id="newList"
+        [cdkDropListData]="newEvents()"
+        [cdkDropListConnectedTo]="['investigationList','resolvedList']"
+        class="board-column"
+        (cdkDropListDropped)="drop($event)"
+      >
+
+        <div
+          *ngFor="let item of newEvents(); trackBy: trackById"
+          cdkDrag
+          class="andon-card red-border"
+          (click)="selectForEdit(item)"
+          style="cursor: pointer" 
+        >
+
+          <div class="badge-row">
+            <span class="badge production">{{ item.productionLine }}</span>
+            <span class="badge type" [ngClass]="item.type.toLowerCase()">{{ item.type }}</span>
+            <span class="badge priority" [ngClass]="item.priority.toLowerCase()">{{ item.priority }}</span>
+          </div>
+
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.description }}</p>
+
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="delete(item.id); $event.stopPropagation()"
+          >
+            X
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div
+        cdkDropList
+        id="investigationList"
+        [cdkDropListData]="investigationEvents()"
+        [cdkDropListConnectedTo]="['newList','resolvedList']"
+        class="board-column"
+        (cdkDropListDropped)="drop($event)"
+      >
+
+        <div
+          *ngFor="let item of investigationEvents(); trackBy: trackById"
+          cdkDrag
+          class="andon-card yellow-border"
+          (click)="selectForEdit(item)"
+          style="cursor: pointer"
+        >
+
+          <div class="badge-row">
+            <span class="badge production">{{ item.productionLine }}</span>
+            <span class="badge type" [ngClass]="item.type.toLowerCase()">{{ item.type }}</span>
+            <span class="badge priority" [ngClass]="item.priority.toLowerCase()">{{ item.priority }}</span>
+          </div>
+
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.description }}</p>
+
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="delete(item.id); $event.stopPropagation()"
+          >
+            X
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col">
+      <div
+        cdkDropList
+        id="resolvedList"
+        [cdkDropListData]="resolvedEvents()"
+        [cdkDropListConnectedTo]="['newList','investigationList']"
+        class="board-column"
+        (cdkDropListDropped)="drop($event)"
+      >
+
+        <div
+          *ngFor="let item of resolvedEvents(); trackBy: trackById"
+          cdkDrag
+          class="andon-card green-border"
+          (click)="selectForEdit(item)"
+          style="cursor: pointer"
+        >
+
+          <div class="badge-row">
+            <span class="badge production">{{ item.productionLine }}</span>
+            <span class="badge type" [ngClass]="item.type.toLowerCase()">{{ item.type }}</span>
+            <span class="badge priority" [ngClass]="item.priority.toLowerCase()">{{ item.priority }}</span>
+          </div>
+
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.description }}</p>
+
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="delete(item.id); $event.stopPropagation()"
+          >
+            X
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="container mt-5">
+
+  <h3 class="mb-3">Resolved Issues Ratio</h3>
+
+  <div class="progress-container">
+    <div class="progress-bar" [style.width.%]="resolvedPercent()"></div>
+  </div>
+
+  <div class="mt-2 text-center">
+    <strong>{{ resolvedPercent() }}%</strong>
+  </div>
+
+  <div class="text-center mt-2 stats">
+    <span class="text-danger">
+      Unresolved: {{ unresolvedCount() }} db
+    </span> |
+    <span class="text-success">
+      Resolved: {{ resolvedCount() }} db
+    </span> |
+    <span class="text-primary">
+      Total: {{ totalCount() }} db
+    </span>
+  </div>
+
+</div>
+
